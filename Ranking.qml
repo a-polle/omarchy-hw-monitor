@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import QtQuick.Controls as Controls
 import Quickshell.Io
 import qs.Commons
 import qs.Ui
@@ -54,7 +55,7 @@ PopupCard {
           const data = JSON.parse(line)
           if (data.error === "timeout") sample.error = "timeout"
           if (!Array.isArray(data.rows)) return
-          sample.rows = data.rows.slice(0, 5).filter(row =>
+          sample.rows = data.rows.slice(0, 100).filter(row =>
             Array.isArray(row) && typeof row[0] === "string" &&
             typeof row[1] === "number" && isFinite(row[1]) && row[1] > 0)
           sample.timestamp = Number(data.time) || 0
@@ -77,13 +78,32 @@ PopupCard {
     Sample { id: disk }
   }
 
-  Snapshot {
-    id: column
-    width: parent.width
-    metric: card.metric
-    rows: card.current ? card.current.rows : []
-    busy: card.current ? card.current.running : false
-    timestamp: card.current ? card.current.timestamp : 0
-    error: card.current ? card.current.error : ""
+  Flickable {
+    id: list
+    anchors.fill: parent
+    contentWidth: width
+    contentHeight: column.implicitHeight
+    clip: true
+    boundsBehavior: Flickable.StopAtBounds
+    flickableDirection: Flickable.VerticalFlick
+    interactive: contentHeight > height
+
+    Controls.ScrollBar.vertical: Controls.ScrollBar {
+      id: scrollBar
+      policy: Controls.ScrollBar.AsNeeded
+    }
+
+    WheelScroll { flickable: list }
+
+    Snapshot {
+      id: column
+      width: list.width - (list.interactive ? scrollBar.width + Style.space(4) : 0)
+      metric: card.metric
+      rows: card.current ? card.current.rows : []
+      busy: card.current ? card.current.running : false
+      timestamp: card.current ? card.current.timestamp : 0
+      error: card.current ? card.current.error : ""
+      onShownChanged: if (shown === 5) list.contentY = 0
+    }
   }
 }

@@ -212,9 +212,9 @@ def sample_cpu():
     return cpu_rows(before, after, time.monotonic() - start, os.cpu_count() or 1)
 
 
-def top(rows):
+def top(rows, limit=100):
     return sorted(((name[:160], value) for name, value in rows if name and value > 0),
-                  key=lambda item: item[1], reverse=True)[:5]
+                  key=lambda item: item[1], reverse=True)[:limit]
 
 
 def main(args):

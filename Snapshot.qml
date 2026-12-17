@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.Commons
 import qs.Commons as Commons
+import qs.Ui
 
 Column {
   id: card
@@ -10,6 +11,9 @@ Column {
   property bool busy: false
   property string error: ""
   property double timestamp: 0
+  property int shown: 5
+  onRowsChanged: shown = 5
+  onMetricChanged: shown = 5
 
   // Omarchy exposes these theme groups as dynamic Qt objects.
   readonly property var fonts: Style.font
@@ -39,7 +43,7 @@ Column {
     font.pixelSize: card.fonts.subtitle
   }
   Repeater {
-    model: card.rows
+    model: card.rows.slice(0, card.shown)
     delegate: Item {
       id: rowItem
       required property var modelData
@@ -67,13 +71,22 @@ Column {
       }
     }
   }
+  Button {
+    visible: !card.busy && card.rows.length > card.shown
+    text: strings.t("more")
+    foreground: card.paletteGroup.text
+    bordered: true
+    onClicked: card.shown += 5
+  }
   Label {
     width: parent.width
     opacity: 0.75
+    visible: text !== ""
     text: card.busy ? strings.t(card.metric === "disk" ? "scanning" : "loading")
       : card.error ? strings.t(card.error)
       : !card.rows.length ? strings.t("empty")
       : card.metric === "disk" ? strings.t("diskNote").arg(Qt.formatDateTime(new Date(card.timestamp * 1000), Qt.locale(Commons.I18n.formatLocale), Locale.ShortFormat))
+      : card.metric === "ram" ? ""
       : strings.t(card.metric + "Note")
   }
 

@@ -1,6 +1,6 @@
 # Hardware Monitor for Omarchy
 
-Click a reading in the bar to see the five busiest CPU users, largest memory users, hottest sensors or largest storage locations. Click again or outside the card to close it.
+Click a reading in the bar to see the five busiest CPU users, largest memory users, hottest sensors or largest storage locations. Click **Show 5 more** to extend the CPU, memory or sensor list up to 100 rows. Scroll when the list reaches the edge of the screen. Click again or outside the card to close it.
 
 ![Hardware Monitor bar and CPU dropdown with sample readings](preview.png)
 
@@ -30,7 +30,7 @@ The bar uses G for GiB and T for TiB. It runs one sleeping Python reader per wid
 
 Linux control groups (cgroup v2) can retain CPU time after workers exit. An arrow (↳) marks CPU time left over after subtracting measured processes from a group total. The name is a hint from the parent that collected the most child CPU time, or the group name if no parent is identifiable. An arrow gives an estimate for the group. Work in a group that disappears between samples can still be missed.
 
-**Memory.** The dropdown splits shared pages among the processes using them. The kernel, caches and processes you cannot inspect can make the bar total higher than the five rows combined.
+**Memory.** The dropdown splits shared pages among the processes using them. The kernel, caches and processes you cannot inspect can make the bar total higher than the listed rows combined.
 
 **Temperature.** Multiple sensors may report the same part. Their temperatures do not measure how much heat each process produces.
 

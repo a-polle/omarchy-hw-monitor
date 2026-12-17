@@ -88,8 +88,9 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(storage.device(Path("/home/usb/data"), mapping), b"8:1")
 
     def test_limit_and_order(self):
-        self.assertEqual([v for _, v in monitor.top((str(i), i) for i in range(8))],
+        self.assertEqual([v for _, v in monitor.top(((str(i), i) for i in range(8)), 5)],
                          [7, 6, 5, 4, 3])
+        self.assertEqual(len(monitor.top((str(i), i + 1) for i in range(150))), 100)
 
 
 if __name__ == "__main__":
