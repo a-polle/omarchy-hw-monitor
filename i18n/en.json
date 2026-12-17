@@ -1,0 +1,23 @@
+{
+  "power": "Cycle power profile",
+  "performance": "Perf",
+  "power-saver": "Save",
+  "balanced": "Bal",
+  "cpu": "CPU usage",
+  "ram": "Memory usage",
+  "heat": "Hottest sensors",
+  "disk": "Largest locations",
+  "cpuNote": "Total CPU share · ↳ other group activity",
+  "ramNote": "Shared pages split across processes",
+  "heatNote": "Sensor readings in degrees Celsius",
+  "diskNote": "Estimated sizes · %1",
+  "cpuTip": "%1% of total CPU",
+  "ramTip": "%1 used of %2",
+  "heatTip": "%1°C · Show hottest sensors",
+  "diskTip": "%1 free of %2",
+  "loading": "Measuring…",
+  "scanning": "Scanning at low priority…",
+  "empty": "No readings available",
+  "timeout": "Scan timed out",
+  "failed": "Could not read this metric"
+}

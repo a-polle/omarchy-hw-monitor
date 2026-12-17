@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.a-polle.hw-monitor",
+  "name": "Hardware Monitor",
+  "version": "1.0.0",
+  "author": "Alexander Polle",
+  "license": "MIT",
+  "description": "Click CPU, memory, temperature or storage in the bar for a snapshot of the top five.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {"barWidget": "Monitor.qml"},
+  "barWidget": {
+    "displayName": "Hardware Monitor",
+    "description": "Power profile, temperature, CPU, memory and free space",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
