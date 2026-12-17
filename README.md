@@ -1,6 +1,6 @@
 # Hardware Monitor for Omarchy
 
-Click a reading in the bar to see the five busiest CPU users, largest memory users, hottest sensors or largest storage locations. Click **Show 5 more** to extend the CPU, memory or sensor list. Click again or outside the card to close it.
+Click a reading in the bar to see the five busiest CPU users, largest memory users, hottest sensors or largest storage locations. Click **Show 5 more** to extend the CPU, memory or sensor list up to 100 rows. Scroll when the list reaches the edge of the screen. Click again or outside the card to close it.
 
 ![Hardware Monitor bar and CPU dropdown with sample readings](preview.png)
 
