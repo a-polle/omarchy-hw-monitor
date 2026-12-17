@@ -8,7 +8,6 @@
   "heat": "Hottest sensors",
   "disk": "Largest locations",
   "cpuNote": "Total CPU share · ↳ other group activity",
-  "ramNote": "Shared pages split across processes",
   "heatNote": "Sensor readings in degrees Celsius",
   "diskNote": "Estimated sizes · %1",
   "cpuTip": "%1% of total CPU",
@@ -19,5 +18,6 @@
   "scanning": "Scanning at low priority…",
   "empty": "No readings available",
   "timeout": "Scan timed out",
-  "failed": "Could not read this metric"
+  "failed": "Could not read this metric",
+  "more": "Show 5 more"
 }

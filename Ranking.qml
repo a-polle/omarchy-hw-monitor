@@ -54,7 +54,7 @@ PopupCard {
           const data = JSON.parse(line)
           if (data.error === "timeout") sample.error = "timeout"
           if (!Array.isArray(data.rows)) return
-          sample.rows = data.rows.slice(0, 5).filter(row =>
+          sample.rows = data.rows.slice(0, 100).filter(row =>
             Array.isArray(row) && typeof row[0] === "string" &&
             typeof row[1] === "number" && isFinite(row[1]) && row[1] > 0)
           sample.timestamp = Number(data.time) || 0
